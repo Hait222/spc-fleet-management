@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import {
   LayoutDashboard,
@@ -29,9 +29,9 @@ export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(false)
   const [currentUser, setCurrentUser] = useState<string>('')
 
-  useState(() => {
+  useEffect(() => {
     setCurrentUser(localStorage.getItem('spc_user') || '')
-  })
+  }, [])
 
   const handleLogout = () => {
     localStorage.removeItem('spc_user')
